@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pre-Independent 4 | Class 7</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:#f4f1eb;color:#1e1e1e;font-size:15px;line-height:1.65}
+.hdr{background:#1a2e4a;color:#fff;padding:2rem 2rem 1.4rem}
+.htag{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:#c9943a;font-weight:700;margin-bottom:.4rem}
+.hdr h1{font-family:Georgia,serif;font-size:2rem;font-weight:700;line-height:1.2}
+.hdr h1 em{font-style:italic;color:#a8c5e8}
+.hmeta{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.9rem}
+.hpill{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:.2rem .8rem;font-size:.77rem;color:#dde6f0}
+.objectives{background:#1a2e4a;border-top:1px solid rgba(255,255,255,.1);padding:1rem 2rem 1.4rem}
+.obj-label{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:#c9943a;font-weight:700;margin-bottom:.7rem}
+.obj-grid{display:grid;grid-template-columns:1fr 1fr;gap:.35rem .8rem}
+.obj-item{font-size:.83rem;color:#dde6f0;display:flex;gap:.5rem;align-items:flex-start}
+.obj-n{color:#c9943a;font-weight:700;flex-shrink:0}
+.xpbar{background:#142238;padding:.75rem 2rem;display:flex;align-items:center;gap:1rem}
+.xplbl{font-size:.72rem;color:#c9943a;font-weight:700;text-transform:uppercase;letter-spacing:.08em;white-space:nowrap}
+.xptrack{flex:1;background:rgba(255,255,255,.1);border-radius:20px;height:10px;overflow:hidden}
+.xpfill{height:100%;width:0%;background:linear-gradient(90deg,#c9943a,#f0c060);border-radius:20px;transition:width .5s ease}
+.xpnum{font-size:.82rem;color:#f0c060;font-weight:700;white-space:nowrap;min-width:80px;text-align:right}
+.agenda{background:#fff;border-bottom:2px solid #e0ddd6;padding:.75rem 2rem;display:flex;flex-wrap:wrap;gap:.3rem;align-items:center}
+.ag{font-size:.77rem;font-weight:600;color:#6b7280;display:flex;align-items:center;gap:.4rem}
+.ag .dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.ag:not(:last-child)::after{content:'›';margin-left:.4rem;color:#ccc}
+.wrap{max-width:920px;margin:0 auto;padding:1.6rem 1.4rem 3rem}
+.sblock{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.07);margin-bottom:1.3rem}
+.shd{display:flex;align-items:center;gap:.8rem;padding:.9rem 1.3rem;cursor:pointer;user-select:none}
+.shd:hover{filter:brightness(.97)}
+.stag{font-size:.67rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.2rem .65rem;border-radius:5px;flex-shrink:0;white-space:nowrap}
+.stitle{font-family:Georgia,serif;font-size:1.05rem;font-weight:700;flex:1}
+.stime{font-size:.74rem;color:#6b7280;background:#f4f1eb;border-radius:12px;padding:.2rem .65rem;font-weight:600;white-space:nowrap}
+.schev{font-size:.78rem;color:#aaa;transition:transform .25s;flex-shrink:0}
+.sblock.open .schev{transform:rotate(180deg)}
+.sbody{display:none;padding:1.3rem 1.4rem;border-top:1px solid #ece9e2}
+.sblock.open .sbody{display:block}
+.sw  .shd{background:#fef3e2}.sw  .stag{background:#c9943a;color:#fff}.sw  .stitle{color:#7a4f10}
+.sg  .shd{background:#edf5ee}.sg  .stag{background:#4a7c59;color:#fff}.sg  .stitle{color:#1f3d27}
+.ssp .shd{background:#e6f4f1}.ssp .stag{background:#2a7f7f;color:#fff}.ssp .stitle{color:#174f4f}
+.sv  .shd{background:#eef0fa}.sv  .stag{background:#5c5f9e;color:#fff}.sv  .stitle{color:#2e3060}
+.sl  .shd{background:#faeaea}.sl  .stag{background:#b5453a;color:#fff}.sl  .stitle{color:#6b1f1a}
+.swrap .shd{background:#f5eefa}.swrap .stag{background:#7c4fa0;color:#fff}.swrap .stitle{color:#3d1f60}
+.ablock{background:#f8f6f1;border-radius:9px;padding:1rem 1.15rem;margin:.75rem 0}
+.albl{font-size:.69rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#888;margin-bottom:.5rem}
+.purpose{font-size:.82rem;color:#5c5f9e;font-style:italic;background:#eef0fa;border-radius:6px;padding:.4rem .75rem;margin-bottom:.7rem;border-left:3px solid #5c5f9e}
+p{margin-bottom:.6rem}p:last-child{margin-bottom:0}
+ul,ol{padding-left:1.3rem;margin:.4rem 0}li{margin-bottom:.3rem}
+.transition{background:linear-gradient(90deg,#1a2e4a,#2a4a6e);color:#fff;border-radius:10px;padding:.75rem 1.2rem;margin:1rem 0;display:flex;align-items:center;gap:.7rem;font-size:.86rem}
+.transition span{color:#a8c5e8}
+.transition strong{color:#f0c060}
+.ex{background:#f0f4ec;border-left:3px solid #4a7c59;padding:.6rem .9rem;border-radius:0 7px 7px 0;font-style:italic;font-size:.84rem;margin:.5rem 0;color:#2a4a32}
+.gc{background:linear-gradient(135deg,#1a2e4a,#2a4a6e);color:#fff;border-radius:12px;padding:1.2rem 1.4rem;margin:.75rem 0}
+.gc h3{font-family:Georgia,serif;font-size:1.05rem;color:#c9943a;margin-bottom:.45rem}
+.gc p{font-size:.86rem;color:#c8d8ea;margin-bottom:.35rem}
+.grammar-box{background:#1a2e4a;color:#fff;border-radius:10px;padding:1rem 1.2rem;margin:.75rem 0}
+.grammar-box h4{font-family:Georgia,serif;color:#c9943a;font-size:.95rem;margin-bottom:.6rem}
+.rule{font-size:.84rem;color:#c8d8ea;margin-bottom:.5rem;padding-bottom:.5rem;border-bottom:1px solid rgba(255,255,255,.1)}
+.rule:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.formula{font-size:.82rem;background:rgba(255,255,255,.1);border-radius:6px;padding:.4rem .7rem;margin:.3rem 0;font-family:monospace;color:#f0c060}
+.rule em{color:#a8c5e8}
+.mcq{margin:.65rem 0}
+.mcq-q{font-size:.88rem;font-weight:600;color:#1a2e4a;margin-bottom:.4rem}
+.mcq-opts{display:flex;flex-direction:column;gap:.3rem}
+.mopt{padding:.4rem .9rem;border-radius:8px;border:1.5px solid #e0ddd6;background:#fff;font-size:.84rem;cursor:pointer;text-align:left;font-family:inherit;transition:all .18s}
+.mopt:hover{border-color:#5c5f9e;background:#eef0fa}
+.mopt.ok{border-color:#4a7c59;background:#edf5ee;color:#1f3d27;font-weight:600}
+.mopt.no{border-color:#b5453a;background:#faeaea}
+.mcq-fb{font-size:.8rem;margin-top:.3rem;min-height:1rem;font-weight:600;color:#4a7c59}
+.mcq-fb.bad{color:#b5453a}
+.fill-row{display:flex;align-items:center;gap:.5rem;margin-bottom:.55rem;flex-wrap:wrap;font-size:.86rem}
+.fill-blank{border:none;border-bottom:2px solid #c9943a;background:transparent;font-family:inherit;font-size:.86rem;width:160px;padding:.15rem .3rem;color:#1a2e4a;outline:none}
+.fill-blank:focus{border-color:#5c5f9e}
+.fill-blank.ok{border-color:#4a7c59;color:#4a7c59}
+.fill-blank.no{border-color:#b5453a;color:#b5453a}
+.fill-btn{background:#5c5f9e;color:#fff;border:none;border-radius:8px;padding:.38rem .9rem;font-size:.8rem;font-weight:600;cursor:pointer;font-family:inherit}
+.fill-btn:hover{background:#4a4d8a}
+.fill-fb{font-size:.79rem;font-weight:600}
+.transform-row{margin-bottom:.9rem}
+.transform-prompt{font-size:.86rem;background:#f0f4f8;border-radius:6px;padding:.5rem .8rem;margin-bottom:.3rem;color:#1a2e4a;line-height:1.5}
+.transform-input{width:100%;border:1.5px solid #e0ddd6;border-radius:8px;padding:.45rem .8rem;font-size:.85rem;font-family:inherit;color:#1e1e1e;background:#fff;outline:none;transition:border .18s}
+.transform-input:focus{border-color:#4a7c59}
+.transform-input.ok{border-color:#4a7c59;background:#f0faf2}
+.transform-input.no{border-color:#b5453a;background:#fff8f8}
+.transform-btn{background:#4a7c59;color:#fff;border:none;border-radius:8px;padding:.4rem .95rem;font-size:.8rem;font-weight:600;cursor:pointer;font-family:inherit;margin-top:.3rem}
+.transform-btn:hover{background:#3a6147}
+.transform-fb{font-size:.79rem;margin-top:.25rem;min-height:1rem;font-weight:600}
+.word-bank{display:flex;flex-wrap:wrap;gap:.4rem;padding:.6rem .8rem;background:#fef3e2;border:1.5px solid #c9943a;border-radius:8px;margin:.5rem 0}
+.wb-word{font-size:.83rem;font-weight:600;color:#7a4f10;background:#fff;border:1.5px solid #c9943a;border-radius:16px;padding:.2rem .7rem}
+.error-row{margin-bottom:.9rem}
+.error-sentence{font-size:.88rem;background:#fff8f8;border:1.5px solid #e0ddd6;border-radius:8px;padding:.5rem .9rem;margin-bottom:.3rem;color:#1a2e4a;font-style:italic}
+.error-input{width:100%;border:1.5px solid #e0ddd6;border-radius:8px;padding:.45rem .8rem;font-size:.85rem;font-family:inherit;color:#1e1e1e;background:#fff;outline:none;transition:border .18s}
+.error-input:focus{border-color:#b5453a}
+.error-input.ok{border-color:#4a7c59;background:#f0faf2}
+.error-input.no{border-color:#b5453a;background:#fff8f8}
+.error-btn{background:#b5453a;color:#fff;border:none;border-radius:8px;padding:.4rem .95rem;font-size:.8rem;font-weight:600;cursor:pointer;font-family:inherit;margin-top:.3rem}
+.error-btn:hover{background:#8f3025}
+.error-fb{font-size:.79rem;margin-top:.25rem;min-height:1rem;font-weight:600}
+.complete-row{margin-bottom:.75rem;font-size:.87rem}
+.complete-input{border:none;border-bottom:2px solid #5c5f9e;background:transparent;font-family:inherit;font-size:.87rem;width:260px;padding:.15rem .3rem;color:#1a2e4a;outline:none}
+.complete-input:focus{border-color:#2a7f7f}
+.pb{background:#f0f9f8;border:1.5px solid #2a7f7f;border-radius:10px;padding:.95rem 1.15rem;margin:.75rem 0}
+.pblbl{font-size:.69rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#2a7f7f;margin-bottom:.65rem}
+.pbgrid{display:grid;grid-template-columns:1fr 1fr;gap:.3rem 1.2rem}
+.ph{font-size:.84rem;padding:.22rem 0;border-bottom:1px dashed #b2d8d5;font-style:italic;color:#1a4a4a}
+.disc{background:linear-gradient(135deg,#2a7f7f,#1f6060);color:#fff;border-radius:10px;padding:1rem 1.2rem;margin:.75rem 0}
+.disc p{font-size:.87rem;color:#d4eaea;margin-bottom:.4rem}
+.disc p:last-child{margin:0}
+.disc strong{color:#fff}
+.tip{background:#fffbf0;border:1px solid #f0d98a;border-radius:8px;padding:.7rem 1rem;margin:.75rem 0;font-size:.86rem}
+.tiplbl{font-size:.69rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#c9943a;margin-bottom:.25rem}
+.xpbadge{display:inline-flex;align-items:center;gap:.4rem;background:#c9943a;color:#fff;border-radius:20px;padding:.22rem .8rem;font-size:.77rem;font-weight:700;cursor:pointer;border:none;font-family:inherit;transition:background .18s}
+.xpbadge:hover{background:#a87830}
+.xp-row{text-align:right;margin-top:.8rem}
+/* MONEY GAME */
+.money-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin:.6rem 0}
+.money-card{background:#1a2e4a;border-radius:10px;padding:.75rem .5rem;text-align:center;cursor:pointer;transition:all .2s;min-height:70px;display:flex;align-items:center;justify-content:center}
+.money-card:hover{background:#2a4a6e}
+.money-card .front{font-size:1.4rem}
+.money-card .back{display:none;font-size:.78rem;color:#f0c060;font-weight:600;line-height:1.4;padding:.2rem}
+.money-card.flipped{background:#2a4a6e}
+.money-card.flipped .front{display:none}
+.money-card.flipped .back{display:block}
+.money-card.matched{background:#4a7c59;cursor:default}
+.money-card.matched .back{display:block}
+/* PROPOSAL CARDS */
+.proposal-steps{counter-reset:step;display:flex;flex-direction:column;gap:.7rem;margin:.75rem 0}
+.pstep{display:flex;gap:.85rem;align-items:flex-start}
+.pstep-n{width:30px;height:30px;border-radius:50%;background:#2a7f7f;color:#fff;font-weight:700;font-size:.85rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.pstep-body strong{font-size:.88rem;display:block;margin-bottom:.15rem;color:#1a2e4a}
+.pstep-body p{font-size:.84rem;color:#444;margin:0}
+/* VOCAB TABLE */
+.vtable{width:100%;border-collapse:collapse;margin:.75rem 0;font-size:.84rem}
+.vtable th{background:#1a2e4a;color:#fff;padding:.45rem .8rem;text-align:left;font-weight:600;font-size:.77rem;text-transform:uppercase;letter-spacing:.06em}
+.vtable td{padding:.45rem .8rem;border-bottom:1px solid #e8e5de;vertical-align:top}
+.vtable tr:nth-child(even) td{background:#f8f6f1}
+/* NOTES */
+.notes{border:1.5px dashed #2a7f7f;border-radius:10px;padding:.95rem 1.15rem;margin:.75rem 0;background:#f4faf9}
+.nlbl{font-size:.69rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#2a7f7f;margin-bottom:.7rem}
+.nl{border-bottom:1px solid #b2d8d5;height:26px;margin-bottom:4px}
+/* CHARITY GRID */
+.charity-grid{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:.6rem 0}
+.charity-item{background:#f8f6f1;border-radius:8px;padding:.6rem .9rem;font-size:.85rem;display:flex;align-items:center;gap:.6rem}
+.charity-item input[type=checkbox]{width:16px;height:16px;accent-color:#b5453a}
+@media(max-width:580px){
+  .obj-grid,.money-grid,.pbgrid,.charity-grid{grid-template-columns:1fr 1fr}
+  .hdr h1{font-size:1.5rem}
+}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="htag">Pre-Independent 4 · Unit 11 – Money in the Bank</div>
+  <h1>Class 7 — <em>Fix It, Give It, Do It</em></h1>
+  <div class="hmeta">
+    <span class="hpill">📅 Class 7</span>
+    <span class="hpill">🎯 B1+</span>
+    <span class="hpill">⏱ 90 min</span>
+    <span class="hpill">🖥 Virtual</span>
+    <span class="hpill">📖 Unit 11 · Lessons 1–2</span>
+  </div>
+</div>
+
+<div class="objectives">
+  <div class="obj-label">Learning Objectives</div>
+  <div class="obj-grid">
+    <div class="obj-item"><span class="obj-n">1</span>Review and activate gig economy vocabulary through a game</div>
+    <div class="obj-item"><span class="obj-n">2</span>Master causative structures with <em>have</em>, <em>get</em> and <em>make</em> through varied exercises</div>
+    <div class="obj-item"><span class="obj-n">3</span>Use causatives in a real speaking task — proposing repairs for a house</div>
+    <div class="obj-item"><span class="obj-n">4</span>Introduce Lesson 2 vocabulary and listen for specific information about charity</div>
+  </div>
+</div>
+
+<div class="xpbar">
+  <span class="xplbl">⭐ Class XP</span>
+  <div class="xptrack"><div class="xpfill" id="xpFill"></div></div>
+  <span class="xpnum" id="xpNum">0 / 100 XP</span>
+</div>
+
+<div class="agenda">
+  <div class="ag"><span class="dot" style="background:#c9943a"></span>Warm-Up Game 12 min</div>
+  <div class="ag"><span class="dot" style="background:#4a7c59"></span>Grammar 20 min</div>
+  <div class="ag"><span class="dot" style="background:#2a7f7f"></span>Speaking 1 — The Money Pit 18 min</div>
+  <div class="ag"><span class="dot" style="background:#2a7f7f"></span>Speaking 2 — Millionaire 10 min</div>
+  <div class="ag"><span class="dot" style="background:#5c5f9e"></span>Lesson 2 Vocab 12 min</div>
+  <div class="ag"><span class="dot" style="background:#b5453a"></span>Listening 13 min</div>
+  <div class="ag"><span class="dot" style="background:#7c4fa0"></span>Wrap-Up 5 min</div>
+</div>
+
+<div class="wrap">
+
+<!-- ══════════ WARM-UP GAME ══════════ -->
+<div class="sblock sw open">
+  <div class="shd" onclick="tog(this)">
+    <span class="stag">Warm-Up Game</span>
+    <span class="stitle">💰 Money Flip — Vocabulary Review</span>
+    <span class="stime">⏱ 12 min</span>
+    <span class="schev">▼</span>
+  </div>
+  <div class="sbody">
+    <div class="purpose">🎯 A fast memory game to review last class's key vocabulary before you need it in today's grammar and speaking activities. The goal: remember the words, not just recognize them.</div>
+
+    <div class="gc">
+      <h3>🎮 How to Play</h3>
+      <p>The board shows 16 cards face-down. Click a card to flip it and reveal a word or definition. Find each matching pair — <strong>word + definition</strong>. Work as a class: one person flips, everyone decides if it's a match.</p>
+      <p>After the game, the teacher will ask: <em>"Use that word in a sentence about your own life."</em></p>
+    </div>
+
+    <div class="money-grid" id="memGrid"></div>
+    <div style="display:flex;gap:.6rem;margin-top:.6rem;flex-wrap:wrap">
+      <button class="fill-btn" onclick="initGame()" style="background:#1a2e4a">🔄 New Game</button>
+      <span id="matchCount" style="font-size:.83rem;color:#6b7280;align-self:center"></span>
+    </div>
+
+    <div class="ablock" style="margin-top:1rem">
+      <div class="albl">💬 Quick Talk — After the Game (4 min)</div>
+      <p>Your teacher will pick 4 words from the game at random. For each one, say a sentence that is true about your own life or experience.</p>
+      <div class="ex">"I signed up with a food delivery app last year to earn a little extra cash on weekends."</div>
+      <div class="ex">"In my job, we don't get a pension — that's one disadvantage of working freelance."</div>
+    </div>
+
+    <div class="transition">
+      <span>➜</span>
+      <span>Good — vocabulary warm. Now let's finish what we started last class: <strong>causative verbs</strong> with <em>have</em>, <em>get</em> and <em>make</em>. More exercises, more variety.</span>
+    </div>
+    <div class="xp-row"><button class="xpbadge" onclick="addXP(12)">✅ Done → +12 XP</button></div>
+  </div>
+</div>
+
+<!-- ══════════ GRAMMAR ══════════ -->
+<div class="sblock sg open">
+  <div class="shd" onclick="tog(this)">
+    <span class="stag">Grammar</span>
+    <span class="stitle">Causatives — have, get & make (Extended Practice)</span>
+    <span class="stime">⏱ 20 min</span>
+    <span class="schev">▼</span>
+  </div>
+  <div class="sbody">
+    <div class="purpose">🎯 You saw the rules last class. Today you practise them in four different ways — gap fills, error correction, sentence transforms, and open personal sentences. By the end you'll be ready to use causatives naturally in conversation.</div>
+
+    <div class="grammar-box">
+      <h4>📐 Quick Rules Reminder</h4>
+      <div class="rule"><strong>have/get + object + past participle</strong> — a service done for you<div class="formula">I had my roof repaired. &nbsp;|&nbsp; She got her nails done.</div></div>
+      <div class="rule"><strong>have + person + base form</strong> — you arrange for someone to do it<div class="formula">They had a plumber fix the pipes.</div></div>
+      <div class="rule"><strong>get + person + to + infinitive</strong> — you ask or persuade someone<div class="formula">I got my neighbour to water my plants.</div></div>
+      <div class="rule"><strong>make + person + base form</strong> — you force or require someone<div class="formula">The teacher made us rewrite the essay.</div></div>
+    </div>
+
+    <!-- GAP FILL WITH WORD BANK -->
+    <div class="ablock">
+      <div class="albl">⚡ Exercise A — Gap Fill with Word Bank (4 min)</div>
+      <p>Choose the correct word from the bank to complete each sentence. Use each word once.</p>
+      <div class="word-bank">
+        <span class="wb-word">repaired</span>
+        <span class="wb-word">to help</span>
+        <span class="wb-word">clean</span>
+        <span class="wb-word">make</span>
+        <span class="wb-word">delivered</span>
+        <span class="wb-word">cut</span>
+      </div>
+
+      <div class="fill-row">1. I always have my hair <input class="fill-blank" id="gf0" placeholder="___"> at the same salon.
+        <button class="fill-btn" onclick="chkGF('gf0',['cut'],'gfb0')">Check</button>
+        <span class="fill-fb" id="gfb0"></span>
+      </div>
+      <div class="fill-row">2. She got her assistant <input class="fill-blank" id="gf1" placeholder="___"> with the presentation.
+        <button class="fill-btn" onclick="chkGF('gf1',['to help'],'gfb1')">Check</button>
+        <span class="fill-fb" id="gfb1"></span>
+      </div>
+      <div class="fill-row">3. Did the company <input class="fill-blank" id="gf2" placeholder="___"> you sign a new contract?
+        <button class="fill-btn" onclick="chkGF('gf2',['make'],'gfb2')">Check</button>
+        <span class="fill-fb" id="gfb2"></span>
+      </div>
+      <div class="fill-row">4. We have our groceries <input class="fill-blank" id="gf3" placeholder="___"> every Saturday.
+        <button class="fill-btn" onclick="chkGF('gf3',['delivered'],'gfb3')">Check</button>
+        <span class="fill-fb" id="gfb3"></span>
+      </div>
+      <div class="fill-row">5. They had a mechanic <input class="fill-blank" id="gf4" placeholder="___"> the engine before the long trip.
+        <button class="fill-btn" onclick="chkGF('gf4',['repair','repaired','check'],'gfb4')">Check</button>
+        <span class="fill-fb" id="gfb4"></span>
+      </div>
+      <div class="fill-row">6. She made her children <input class="fill-blank" id="gf5" placeholder="___"> their rooms before dinner.
+        <button class="fill-btn" onclick="chkGF('gf5',['clean'],'gfb5')">Check</button>
+        <span class="fill-fb" id="gfb5"></span>
+      </div>
+    </div>
+
+    <!-- ERROR CORRECTION -->
+    <div class="ablock">
+      <div class="albl">🔍 Exercise B — Error Correction (5 min)</div>
+      <p>Each sentence has <strong>one grammar mistake</strong> in the causative structure. Find it and rewrite the sentence correctly.</p>
+
+      <div class="error-row">
+        <div class="error-sentence">1. "I got my brother helping me move the furniture."</div>
+        <input class="error-input" id="er0" placeholder="Corrected sentence...">
+        <button class="error-btn" onclick="chkError(0)">Check</button>
+        <div class="error-fb" id="efb0"></div>
+      </div>
+
+      <div class="error-row">
+        <div class="error-sentence">2. "She had her car to repair at the garage last week."</div>
+        <input class="error-input" id="er1" placeholder="Corrected sentence...">
+        <button class="error-btn" onclick="chkError(1)">Check</button>
+        <div class="error-fb" id="efb1"></div>
+      </div>
+
+      <div class="error-row">
+        <div class="error-sentence">3. "My boss made me to stay late every Friday this month."</div>
+        <input class="error-input" id="er2" placeholder="Corrected sentence...">
+        <button class="error-btn" onclick="chkError(2)">Check</button>
+        <div class="error-fb" id="efb2"></div>
+      </div>
+
+      <div class="error-row">
+        <div class="error-sentence">4. "They had the painter painted the whole apartment in two days."</div>
+        <input class="error-input" id="er3" placeholder="Corrected sentence...">
+        <button class="error-btn" onclick="chkError(3)">Check</button>
+        <div class="error-fb" id="efb3"></div>
+      </div>
+    </div>
+
+    <!-- SENTENCE COMPLETION -->
+    <div class="ablock">
+      <div class="albl">✍️ Exercise C — Complete About You (4 min)</div>
+      <p>Complete each sentence so it is true for you. There are no wrong answers — just use the correct causative structure.</p>
+      <div class="complete-row">1. I always have my <input class="complete-input" placeholder="e.g. car serviced / hair cut / phone repaired..."> .</div>
+      <div class="complete-row">2. I recently got a friend to <input class="complete-input" placeholder="e.g. help me with / explain / fix..."> .</div>
+      <div class="complete-row">3. I would never make someone <input class="complete-input" placeholder="e.g. work for free / do something dangerous..."> .</div>
+      <div class="complete-row">4. If I were rich, I'd get someone to <input class="complete-input" placeholder="e.g. cook / drive / manage..."> every day.</div>
+      <div class="complete-row">5. My <input class="complete-input" placeholder="boss / parent / teacher..."> sometimes makes me <input class="complete-input" style="width:180px" placeholder="..."> .</div>
+      <p style="margin-top:.6rem;font-size:.84rem;color:#6b7280">Share your best sentence in the chat!</p>
+    </div>
+
+    <div class="transition">
+      <span>➜</span>
+      <span>Grammar solid. Now put it into practice — you're about to watch a clip from <strong>The Money Pit</strong> and use causatives to fix a disastrous house.</span>
+    </div>
+    <div class="xp-row"><button class="xpbadge" onclick="addXP(20)">✅ Done → +20 XP</button></div>
+  </div>
+</div>
+
+<!-- ══════════ SPEAKING 1 — MONEY PIT ══════════ -->
+<div class="sblock ssp open">
+  <div class="shd" onclick="tog(this)">
+    <span class="stag">Speaking 1</span>
+    <span class="stitle">🏚 The Money Pit — Fix the House!</span>
+    <span class="stime">⏱ 18 min</span>
+    <span class="schev">▼</span>
+  </div>
+  <div class="sbody">
+    <div class="purpose">🎯 A fun, real-world task that pushes you to use causatives naturally. You'll watch a clip, identify problems, and then work as a group to propose a repair plan — using <em>have</em>, <em>get</em> and <em>make</em> throughout.</div>
+
+    <div class="ablock">
+      <div class="albl">🎬 Step 1 — Watch the Clip (3 min)</div>
+      <p>Your teacher will play a clip from the 1986 movie <strong>The Money Pit</strong>. In it, a couple buys a beautiful-looking house that immediately starts falling apart in every possible way.</p>
+      <p>While you watch, take notes on the problems you see. Use the space below.</p>
+      <div class="notes">
+        <div class="nlbl">🔧 Problems I noticed in the house</div>
+        <div class="nl"></div><div class="nl"></div><div class="nl"></div><div class="nl"></div><div class="nl"></div>
+      </div>
+    </div>
+
+    <div class="ablock">
+      <div class="albl">🔧 Step 2 — Identify the Problems (3 min, pairs)</div>
+      <p>Compare your notes with a partner. Together, make a final list of <strong>at least 6 problems</strong> the house has. Think about:</p>
+      <ul>
+        <li>Structural issues (walls, floors, stairs, roof)</li>
+        <li>Plumbing and water damage</li>
+        <li>Electrical problems</li>
+        <li>Doors, windows, fixtures</li>
+        <li>General state of the rooms</li>
+      </ul>
+    </div>
+
+    <div class="ablock">
+      <div class="albl">📋 Step 3 — Build Your Repair Proposal (5 min, groups)</div>
+      <p>You are a <strong>renovation team</strong>. The owners have given you an unlimited budget and asked you to fix everything. In your group, decide:</p>
+      <div class="proposal-steps">
+        <div class="pstep"><div class="pstep-n">1</div><div class="pstep-body"><strong>What needs fixing?</strong><p>List the 6 most urgent problems from your notes. Rank them: most urgent first.</p></div></div>
+        <div class="pstep"><div class="pstep-n">2</div><div class="pstep-body"><strong>Who will you hire?</strong><p>For each problem, name the specialist: a plumber, an electrician, a carpenter, a painter, a structural engineer, etc.</p></div></div>
+        <div class="pstep"><div class="pstep-n">3</div><div class="pstep-body"><strong>How will you describe the work?</strong><p>Write one causative sentence per problem. Use the structures and phrase bank below.</p></div></div>
+        <div class="pstep"><div class="pstep-n">4</div><div class="pstep-body"><strong>Is there anything you'd do yourselves?</strong><p>Mention at least one thing the owners could do themselves instead of hiring someone.</p></div></div>
+      </div>
+
+      <div class="pb">
+        <div class="pblbl">🗣 Causative Phrase Bank for your Proposal</div>
+        <div class="pbgrid">
+          <div class="ph">We'd have the roof completely replaced by...</div>
+          <div class="ph">We'd get a plumber to fix the pipes in...</div>
+          <div class="ph">We'd have the floors sanded and repainted.</div>
+          <div class="ph">We'd make the owners clear out the...</div>
+          <div class="ph">We'd get an electrician to rewire the whole...</div>
+          <div class="ph">We'd have the walls replastered before...</div>
+          <div class="ph">We'd get a carpenter to replace the...</div>
+          <div class="ph">They could do the painting themselves.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ablock">
+      <div class="albl">🎙 Step 4 — Present Your Proposal (7 min)</div>
+      <p>Each group presents their top 3 repair priorities to the class — <strong>without reading</strong> from their notes. Use causatives in every sentence. The rest of the class listens and decides: <em>which group's plan is the most realistic and complete?</em></p>
+      <div class="ex">"Our first priority would be the roof — we'd have it completely replaced by a structural engineer before anything else. Then we'd get a plumber to fix the pipes because the water damage is affecting everything else in the house..."</div>
+      <div class="tip">
+        <div class="tiplbl">💡 Language reminder</div>
+        You don't need to use all four causative patterns — but try to use at least two different ones in your presentation. <em>Have + past participle</em> works great for services. <em>Get + to-infinitive</em> works well for asking specialists.
+      </div>
+    </div>
+
+    <div class="transition">
+      <span>➜</span>
+      <span>Great work. One more speaking activity before we move on — faster, lighter, and just as much causative practice.</span>
+    </div>
+    <div class="xp-row"><button class="xpbadge" onclick="addXP(18)">✅ Done → +18 XP</button></div>
+  </div>
+</div>
+
+<!-- ══════════ SPEAKING 2 ══════════ -->
+<div class="sblock ssp open">
+  <div class="shd" onclick="tog(this)">
+    <span class="stag">Speaking 2</span>
+    <span class="stitle">🤑 If I Had a Million Dollars...</span>
+    <span class="stime">⏱ 10 min</span>
+    <span class="schev">▼</span>
+  </div>
+  <div class="sbody">
+    <div class="purpose">🎯 A quick, fun speaking game that keeps causatives flowing in a personal, creative context — and bridges naturally into the next lesson about money and giving.</div>
+
+    <div class="gc">
+      <h3>🎮 The Rules</h3>
+      <p>You have just inherited <strong>$1 million</strong>. You can spend it, save it, or give it away — but everything you decide to do must be expressed with a causative verb.</p>
+      <p>Go around the group. Each person says <strong>two things</strong> they would do with the money. No repeating what someone else said!</p>
+    </div>
+
+    <div class="ablock">
+      <div class="albl">🗣 Sentence Starters</div>
+      <div class="ex">"I'd have a house built on the coast and get an architect to design it exactly how I want."</div>
+      <div class="ex">"I'd get a financial advisor to manage my money and make my family agree to a budget!"</div>
+      <div class="ex">"I'd have my student loans paid off immediately, then get someone to invest the rest."</div>
+    </div>
+
+    <div class="pb">
+      <div class="pblbl">💡 Ideas to Inspire You</div>
+      <div class="pbgrid">
+        <div class="ph">travel / have luggage handled / get a guide</div>
+        <div class="ph">property / have it renovated / get architects</div>
+        <div class="ph">business / get lawyers to set it up</div>
+        <div class="ph">family / make relatives agree on rules</div>
+        <div class="ph">health / have checkups done privately</div>
+        <div class="ph">charity / get others to match donations</div>
+      </div>
+    </div>
+
+    <div class="transition">
+      <span>➜</span>
+      <span>You mentioned giving money away — and that's exactly what Lesson 2 is about. Let's look at the vocabulary of <strong>donating and contributing</strong>.</span>
+    </div>
+    <div class="xp-row"><button class="xpbadge" onclick="addXP(10)">✅ Done → +10 XP</button></div>
+  </div>
+</div>
+
+<!-- ══════════ LESSON 2 VOCAB ══════════ -->
+<div class="sblock sv open">
+  <div class="shd" onclick="tog(this)">
+    <span class="stag">Lesson 2 — Vocabulary</span>
+    <span class="stitle">Giving Away Money — Words & Verbs</span>
+    <span class="stime">⏱ 12 min</span>
+    <span class="schev">▼</span>
+  </div>
+  <div class="sbody">
+    <div class="purpose">🎯 Two key verbs with related nouns — donate/donation/donor and contribute/contribution/contributor. These appear constantly in news, charities, and everyday conversation about money and giving.</div>
+
+    <div class="ablock">
+      <div class="albl">📋 Learn the Word Family (2 min)</div>
+      <table class="vtable">
+        <tr><th>Verb</th><th>Noun (thing)</th><th>Noun (person)</th><th>Example</th></tr>
+        <tr><td><strong>donate</strong></td><td><strong>donation</strong></td><td><strong>donor</strong></td><td><em>She made a large donation to an animal charity.</em></td></tr>
+        <tr><td><strong>contribute</strong></td><td><strong>contribution</strong></td><td><strong>contributor</strong></td><td><em>He is a regular contributor to educational causes.</em></td></tr>
+        <tr><td><strong>volunteer</strong></td><td><strong>volunteering</strong></td><td><strong>volunteer</strong></td><td><em>She volunteers at a food bank every Saturday.</em></td></tr>
+        <tr><td><strong>fundraise</strong></td><td><strong>fundraiser</strong></td><td><strong>fundraiser</strong></td><td><em>They ran a marathon as a fundraiser for cancer research.</em></td></tr>
+      </table>
+    </div>
+
+    <div class="ablock">
+      <div class="albl">⚡ Activity A — Right Form (4 min)</div>
+      <p>Complete each sentence with the correct form of the word in brackets.</p>
+      <div class="fill-row">1. George Soros is one of the most generous <input class="fill-blank" id="lv0" placeholder="___"> in history. (donate)
+        <button class="fill-btn" onclick="chkGF('lv0',['donors','donor'],'lvb0')">Check</button>
+        <span class="fill-fb" id="lvb0"></span>
+      </div>
+      <div class="fill-row">2. Would you consider <input class="fill-blank" id="lv1" placeholder="___"> your time instead of money? (volunteer)
+        <button class="fill-btn" onclick="chkGF('lv1',['volunteering'],'lvb1')">Check</button>
+        <span class="fill-fb" id="lvb1"></span>
+      </div>
+      <div class="fill-row">3. Every small <input class="fill-blank" id="lv2" placeholder="___"> makes a difference to local charities. (contribute)
+        <button class="fill-btn" onclick="chkGF('lv2',['contribution','contributions'],'lvb2')">Check</button>
+        <span class="fill-fb" id="lvb2"></span>
+      </div>
+      <div class="fill-row">4. The school organised a <input class="fill-blank" id="lv3" placeholder="___"> to buy new computers. (fundraise)
+        <button class="fill-btn" onclick="chkGF('lv3',['fundraiser'],'lvb3')">Check</button>
+        <span class="fill-fb" id="lvb3"></span>
+      </div>
+    </div>
+
+    <div class="ablock">
+      <div class="albl">💬 Activity B — Quick Discussion (4 min, pairs)</div>
+      <div class="disc">
+        <p><strong>Do you donate money or time to any cause?</strong></p>
+        <p>Think about the types of charities below. Which would you most likely support — and why? Have you ever volunteered or contributed to a fundraiser?</p>
+      </div>
+      <div class="charity-grid">
+        <div class="charity-item"><input type="checkbox"> 🐾 Animal charities</div>
+        <div class="charity-item"><input type="checkbox"> 🏥 Health charities</div>
+        <div class="charity-item"><input type="checkbox"> 📚 Educational charities</div>
+        <div class="charity-item"><input type="checkbox"> 🌿 Environmental charities</div>
+        <div class="charity-item"><input type="checkbox"> 🍞 Food, water & housing</div>
+        <div class="charity-item"><input type="checkbox"> 🌍 International aid</div>
+      </div>
+      <div class="ex">"I'd most likely donate to an educational charity because I think access to education is the most important thing. I've never volunteered but I'd consider contributing to a local fundraiser."</div>
+    </div>
+
+    <div class="transition">
+      <span>➜</span>
+      <span>Now let's listen to a real interview about how people donate and contribute — and practise listening for specific information.</span>
+    </div>
+    <div class="xp-row"><button class="xpbadge" onclick="addXP(12)">✅ Done → +12 XP</button></div>
+  </div>
+</div>
+
+<!-- ══════════ LISTENING ══════════ -->
+<div class="sblock sl open">
+  <div class="shd" onclick="tog(this)">
+    <span class="stag">Listening</span>
+    <span class="stitle">Giving Back — Interview 11.02</span>
+    <span class="stime">⏱ 13 min</span>
+    <span class="schev">▼</span>
+  </div>
+  <div class="sbody">
+    <div class="purpose">🎯 Practise listening for specific information — numbers, names, and key details. You won't catch everything, and that's fine. Focus on the answers to each question.</div>
+
+    <div class="ablock">
+      <div class="albl">💭 Before You Listen (2 min)</div>
+      <p>Look at these famous donors. Have you heard of any of them? What do you know about the causes they support?</p>
+      <div style="display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0">
+        <span style="background:#f8f6f1;border-radius:8px;padding:.4rem .8rem;font-size:.84rem">🌐 George Soros</span>
+        <span style="background:#f8f6f1;border-radius:8px;padding:.4rem .8rem;font-size:.84rem">💻 Bill & Melinda Gates</span>
+        <span style="background:#f8f6f1;border-radius:8px;padding:.4rem .8rem;font-size:.84rem">📺 Oprah Winfrey</span>
+        <span style="background:#f8f6f1;border-radius:8px;padding:.4rem .8rem;font-size:.84rem">🎗 Alcario & Carmen Castellano</span>
+      </div>
+    </div>
+
+    <div class="ablock">
+      <div class="albl">🎧 Listen — Audio 11.02 · Complete the Sentences</div>
+      <p>Listen and fill in the missing information. Write key words only — not full sentences.</p>
+      <div class="notes" style="background:#fff">
+        <div class="nlbl">Listening Notes</div>
+        <div style="font-size:.86rem;display:flex;flex-direction:column;gap:.6rem">
+          <div>1. George Soros has donated over <input class="fill-blank" style="width:60px" id="ls0" placeholder="___"> billion dollars to charity.</div>
+          <div>2. The charity called <strong>Rainbows</strong> helps <input class="fill-blank" style="width:200px" id="ls1" placeholder="___">.</div>
+          <div>3. Pat says people can volunteer to work in the charity's thrift <input class="fill-blank" style="width:80px" id="ls2" placeholder="___">.</div>
+          <div>4. Danny says you can do online <input class="fill-blank" style="width:130px" id="ls3" placeholder="___"> to help charities.</div>
+          <div>5. An organisation called <input class="fill-blank" style="width:150px" id="ls4" placeholder="___"> helps people who need food.</div>
+          <div>6. Pat's charity has received <input class="fill-blank" style="width:60px" id="ls5" placeholder="___"> thousand dollars in foreign currency collected on planes.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ablock">
+      <div class="albl">🤔 Thinking — Pairs (4 min)</div>
+      <div class="disc">
+        <p><strong>Is it better to donate time or money to a charity?</strong></p>
+        <p>Think about: impact, accessibility, personal involvement, what most charities actually need most.</p>
+        <p><em>"I think donating time is more valuable because..."</em></p>
+        <p><em>"Actually, money might be more useful if..."</em></p>
+      </div>
+    </div>
+
+    <div class="xp-row"><button class="xpbadge" onclick="addXP(13)">✅ Done → +13 XP</button></div>
+  </div>
+</div>
+
+<!-- ══════════ WRAP-UP ══════════ -->
+<div class="sblock swrap open">
+  <div class="shd" onclick="tog(this)">
+    <span class="stag">Wrap-Up</span>
+    <span class="stitle">Exit Ticket</span>
+    <span class="stime">⏱ 5 min</span>
+    <span class="schev">▼</span>
+  </div>
+  <div class="sbody">
+    <div class="ablock">
+      <div class="albl">🎟 Three Sentences in the Chat</div>
+      <div class="disc">
+        <p>🔧 <strong>Causative:</strong> Write one original sentence using <em>have</em>, <em>get</em> or <em>make</em> — something true about your life.</p>
+        <p>💰 <strong>New word:</strong> Use <em>donate</em>, <em>donor</em>, <em>contribution</em> or <em>volunteer</em> in a sentence.</p>
+        <p>💡 <strong>Reflection:</strong> "One thing I want to practise more is..."</p>
+      </div>
+    </div>
+    <div class="tip">
+      <div class="tiplbl">✅ Today You...</div>
+      Reviewed gig economy vocabulary through a memory game · Practised causatives in four different exercise types · Proposed a house renovation using causative language · Used causatives in a creative speaking activity · Learned Lesson 2 vocabulary and listened for specific information
+    </div>
+    <div class="xp-row"><button class="xpbadge" onclick="addXP(15)">✅ Done → +15 XP</button></div>
+  </div>
+</div>
+
+</div>
+
+<script>
+function tog(h){h.closest('.sblock').classList.toggle('open')}
+let xp=0;
+function addXP(n){xp=Math.min(100,xp+n);document.getElementById('xpFill').style.width=xp+'%';document.getElementById('xpNum').textContent=xp+' / 100 XP';}
+
+// MCQ helper
+function mcq(btn,id,correct){
+  const w=document.getElementById(id);if(w.querySelector('.ok'))return;
+  w.querySelectorAll('.mopt').forEach(b=>b.disabled=true);btn.classList.add(correct?'ok':'no');
+  const fb=w.querySelector('.mcq-fb');fb.textContent=correct?'✅ Correct!':'❌ Not quite.';fb.className='mcq-fb'+(correct?'':' bad');
+  if(correct)addXP(1);
+}
+
+// FILL CHECK
+function chkGF(id,answers,fbId){
+  const val=document.getElementById(id).value.trim().toLowerCase();
+  const ok=answers.some(a=>val.includes(a.toLowerCase()));
+  document.getElementById(id).classList.remove('ok','no');
+  document.getElementById(id).classList.add(ok?'ok':'no');
+  const fb=document.getElementById(fbId);
+  if(ok){fb.textContent='✅';fb.style.color='#4a7c59';}
+  else{fb.textContent='❌';fb.style.color='#b5453a';}
+}
+
+// ERROR CORRECTION
+const errorData=[
+  {keys:['got my brother to help'],hint:'get + person + TO + infinitive. "helping" should be "to help".'},
+  {keys:['had her car repaired'],hint:'have + object + past participle. Remove "to" — it\'s not needed here.'},
+  {keys:['made me stay'],hint:'make + person + base form. Remove "to" — "made me stay", not "made me to stay".'},
+  {keys:['had the apartment painted','had the painter paint'],hint:'Two options: "had the apartment painted" (past participle) or "had the painter paint" (base form). The original mixes both.'}
+];
+function chkError(i){
+  const val=document.getElementById('er'+i).value.trim().toLowerCase();
+  const d=errorData[i];
+  const ok=d.keys.some(k=>val.includes(k));
+  document.getElementById('er'+i).classList.remove('ok','no');
+  document.getElementById('er'+i).classList.add(ok?'ok':'no');
+  const fb=document.getElementById('efb'+i);
+  if(ok){fb.textContent='✅ Correct!';fb.style.color='#4a7c59';}
+  else{fb.textContent='❌ '+d.hint;fb.style.color='#b5453a';}
+}
+
+// MEMORY GAME
+const pairs=[
+  {emoji:'📄',word:'contract',def:'written work agreement'},
+  {emoji:'💼',word:'freelance',def:'self-employed work'},
+  {emoji:'🏖',word:'pension',def:'retirement income'},
+  {emoji:'🤒',word:'sick pay',def:'paid leave when ill'},
+  {emoji:'📱',word:'gig',def:'short-term job or task'},
+  {emoji:'🚪',word:'laid off',def:'lost job involuntarily'},
+  {emoji:'💰',word:'earn cash',def:'make money'},
+  {emoji:'✍️',word:'sign up',def:'register with a service'}
+];
+let cards=[],flipped=[],matched=0,lock=false;
+function initGame(){
+  matched=0;flipped=[];lock=false;
+  document.getElementById('matchCount').textContent='';
+  const items=[];
+  pairs.forEach(p=>{
+    items.push({type:'word',text:p.emoji+' '+p.word,match:p.word});
+    items.push({type:'def',text:p.def,match:p.word});
+  });
+  items.sort(()=>Math.random()-.5);
+  const grid=document.getElementById('memGrid');
+  grid.innerHTML='';
+  items.forEach(item=>{
+    const c=document.createElement('div');
+    c.className='money-card';
+    c.innerHTML=`<div class="front">🃏</div><div class="back">${item.text}</div>`;
+    c.dataset.match=item.match;c.dataset.type=item.type;
+    c.addEventListener('click',function(){flipCard(this)});
+    grid.appendChild(c);
+  });
+}
+function flipCard(card){
+  if(lock||card.classList.contains('flipped')||card.classList.contains('matched'))return;
+  card.classList.add('flipped');
+  flipped.push(card);
+  if(flipped.length===2){
+    lock=true;
+    setTimeout(()=>{
+      const [a,b]=flipped;
+      if(a.dataset.match===b.dataset.match&&a.dataset.type!==b.dataset.type){
+        a.classList.add('matched');b.classList.add('matched');matched++;
+        document.getElementById('matchCount').textContent=matched+'/8 matched'+(matched===8?' 🎉 All done!':'');
+        if(matched===8)addXP(5);
+      }else{
+        a.classList.remove('flipped');b.classList.remove('flipped');
+      }
+      flipped=[];lock=false;
+    },900);
+  }
+}
+document.addEventListener('DOMContentLoaded',initGame);
+</script>
+</body>
+</html>
